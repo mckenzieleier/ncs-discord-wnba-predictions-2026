@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCS Discord · 2026 WNBA Season Predictions</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--orange:#E85D26;--charcoal:#141414;--mid:#777}
+body{font-family:'DM Sans',sans-serif;background:var(--charcoal);color:#fff;min-height:100vh}
+.hero{background:var(--charcoal);color:#fff;padding:3.5rem 2.5rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-60px;width:300px;height:300px;border-radius:50%;background:var(--orange);opacity:0.15}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-30px;width:220px;height:220px;border-radius:50%;background:var(--orange);opacity:0.08}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--orange);margin-bottom:0.6rem}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,10vw,5.5rem);line-height:0.95;position:relative;z-index:1}
+.hero-title span{color:var(--orange)}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.55);margin-top:0.75rem;position:relative;z-index:1;max-width:520px;line-height:1.5}
+.container{max-width:1100px;margin:0 auto;padding:2.5rem 2rem 4rem}
+.section{margin-bottom:3.5rem}
+.section-header{margin-bottom:1.5rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.75rem,4vw,2.25rem);margin-bottom:0.35rem;letter-spacing:0.02em}
+.section-note{font-size:13px;color:var(--mid);font-style:italic}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:3rem}
+.stat-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1.5rem;text-align:center;display:flex;align-items:center;justify-content:center}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;color:var(--orange)}
+.stat-label{font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;line-height:1.4}
+.stat-label-lg{font-size:14px;color:#fff;line-height:1.6}
+.controls{display:flex;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap}
+.control-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);padding:8px 18px;border-radius:20px;font-size:13px;cursor:pointer;transition:all 0.2s;font-weight:500}
+.control-btn:hover{background:rgba(255,255,255,0.12);color:#fff}
+.control-btn.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.standings-table{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden}
+.standings-table table{width:100%;border-collapse:collapse}
+.standings-table th{background:rgba(255,255,255,0.05);color:var(--orange);font-weight:600;text-align:left;padding:1rem;font-size:12px;text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid rgba(255,255,255,0.08)}
+.standings-table td{padding:1rem;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.9)}
+.standings-table tr:hover{background:rgba(255,255,255,0.03)}
+.standings-table tr:last-child td{border-bottom:none}
+.rank-cell{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--orange);width:60px}
+.team-cell{font-weight:600;font-size:15px}
+.team-indicator{display:inline-block;width:4px;height:16px;border-radius:2px;margin-right:10px;vertical-align:middle}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.team-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1.5rem;transition:all 0.2s}
+.team-card:hover{background:rgba(255,255,255,0.06);border-color:var(--orange);transform:translateY(-2px)}
+.team-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.team-card-rank{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--orange)}
+.team-card-name{font-weight:600;font-size:16px;flex:1;margin-left:12px}
+.team-card-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.team-stat-box{background:rgba(255,255,255,0.05);padding:0.75rem;border-radius:8px;text-align:center}
+.team-stat-label{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em}
+.team-stat-value{font-family:'Bebas Neue',sans-serif;font-size:1.75rem;color:var(--orange)}
+.team-distribution{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5}
+.distribution-bar{display:flex;gap:3px;margin-top:0.75rem;height:24px;border-radius:6px;overflow:hidden;background:rgba(0,0,0,0.2)}
+.bar-segment{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:rgba(255,255,255,0.9)}
+.bonus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.bonus-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1.5rem}
+.bonus-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--orange);margin-bottom:1rem;letter-spacing:0.02em}
+.bonus-pick{display:flex;align-items:center;justify-content:space-between;padding:0.75rem;margin-bottom:0.5rem;background:rgba(255,255,255,0.04);border-radius:8px}
+.bonus-pick:hover{background:rgba(255,255,255,0.08)}
+.bonus-pick-rank{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--orange);width:40px}
+.bonus-pick-name{flex:1;font-weight:500;font-size:15px}
+.bonus-pick-votes{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:rgba(255,255,255,0.7)}
+.bonus-others{margin-top:1rem;padding:0.75rem;background:rgba(0,0,0,0.2);border-radius:8px;font-size:12px;color:rgba(255,255,255,0.5);font-style:italic;line-height:1.5}
+.atlanta-dream .team-indicator{background:#C8102E}
+.las-vegas-aces .team-indicator{background:#B4975A}
+.indiana-fever .team-indicator{background:#002D62}
+.new-york-liberty .team-indicator{background:#86CEBC}
+.phoenix-mercury .team-indicator{background:#CB6015}
+.dallas-wings .team-indicator{background:#0053A0}
+.los-angeles-sparks .team-indicator{background:#702F8A}
+.golden-state-valkyries .team-indicator{background:#1D428A}
+.minnesota-lynx .team-indicator{background:#266092}
+.chicago-sky .team-indicator{background:#5091CD}
+.washington-mystics .team-indicator{background:#E03A3E}
+.toronto-tempo .team-indicator{background:#862633}
+.seattle-storm .team-indicator{background:#2C5234}
+.connecticut-sun .team-indicator{background:#FF6600}
+.portland-fire .team-indicator{background:#E03A3E}
+footer{text-align:center;font-size:12px;color:rgba(255,255,255,0.4);padding:2.5rem 1rem;border-top:1px solid rgba(255,255,255,0.08);margin-top:2rem;line-height:1.7}
+@media(max-width:768px){
+.hero{padding:2.5rem 1.5rem}
+.container{padding:2rem 1.25rem 3rem}
+.stat-row{grid-template-columns:1fr}
+.team-grid{grid-template-columns:1fr}
+.bonus-grid{grid-template-columns:1fr}
+.standings-table{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="eyebrow">No Cap Space Discord · 2026 Season Predictions</div>
+  <h1 class="hero-title">WNBA <span>Regular Season</span><br>Predictions</h1>
+  <p class="hero-sub">Aggregated predictions from 21 NCS Discord members on how the 2026 WNBA season will play out.</p>
+</div>
+<div class="container">
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-num">21</div><div class="stat-label">Discord members surveyed</div></div>
+    <div class="stat-card"><div class="stat-label-lg">Highest variance team: Phoenix Mercury. They'll land somewhere between 4th and 13th...</div></div>
+    <div class="stat-card"><div class="stat-label-lg">A clear top four teams emerge: Las Vegas, Atlanta, New York, and Indiana.</div></div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Predicted Standings</div>
+      <div class="section-note">Teams ranked by average predicted finish · Lower average = better expected performance</div>
+    </div>
+    <div class="controls">
+      <button class="control-btn active" onclick="sortTable('rank')" id="sortRank">Predicted Rank</button>
+      <button class="control-btn" onclick="sortTable('team')" id="sortTeam">Alphabetical</button>
+    </div>
+    <div class="standings-table">
+      <table>
+        <thead><tr><th>Rank</th><th>Team</th><th>Avg Position</th><th>Range</th><th>Distribution</th></tr></thead>
+        <tbody id="standingsBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Team-by-Team Breakdown</div>
+      <div class="section-note">Detailed vote distribution for each team</div>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-title">Bonus Predictions</div></div>
+    <div class="bonus-grid">
+      <div class="bonus-card"><div class="bonus-title">2026 Champions</div><div id="champions"></div></div>
+      <div class="bonus-card"><div class="bonus-title">MVP</div><div id="mvp"></div></div>
+      <div class="bonus-card"><div class="bonus-title">Rookie of the Year</div><div id="roy"></div></div>
+      <div class="bonus-card"><div class="bonus-title">Defensive Player of the Year</div><div id="dpoy"></div></div>
+      <div class="bonus-card"><div class="bonus-title">Coach of the Year</div><div id="coy"></div></div>
+      <div class="bonus-card"><div class="bonus-title">Most Improved Player</div><div id="mip"></div></div>
+    </div>
+  </div>
+</div>
+<footer>Survey conducted April 29 – May 7, 2026 &nbsp;·&nbsp; No Cap Space Discord &nbsp;·&nbsp; n = 21 respondents</footer>
+<script>
+const teamsData=[
+  {rank:1,team:"Las Vegas Aces",className:"las-vegas-aces",average:2.05,variance:"1st - 4th",distribution:{1:8,2:6,3:5,4:2}},
+  {rank:2,team:"Atlanta Dream",className:"atlanta-dream",average:2.19,variance:"1st - 4th",distribution:{1:9,2:4,3:3,4:5}},
+  {rank:3,team:"Indiana Fever",className:"indiana-fever",average:2.76,variance:"1st - 6th",distribution:{1:2,2:7,3:8,4:3,6:1}},
+  {rank:4,team:"New York Liberty",className:"new-york-liberty",average:3.14,variance:"1st - 5th",distribution:{1:2,2:4,3:5,4:9,5:1}},
+  {rank:5,team:"Dallas Wings",className:"dallas-wings",average:7.0,variance:"4th - 10th",distribution:{4:1,5:4,6:2,7:7,8:2,9:4,10:1}},
+  {rank:6,team:"Minnesota Lynx",className:"minnesota-lynx",average:7.1,variance:"5th - 11th",distribution:{5:5,6:6,7:2,8:3,9:1,10:3,11:1}},
+  {rank:7,team:"Los Angeles Sparks",className:"los-angeles-sparks",average:7.29,variance:"5th - 12th",distribution:{5:4,6:3,7:6,8:3,9:3,10:1,12:1}},
+  {rank:8,team:"Golden State Valkyries",className:"golden-state-valkyries",average:7.33,variance:"5th - 10th",distribution:{5:3,6:5,7:3,8:4,9:4,10:2}},
+  {rank:9,team:"Phoenix Mercury",className:"phoenix-mercury",average:7.81,variance:"4th - 13th",distribution:{4:1,5:4,6:3,7:2,8:3,9:3,10:1,11:2,12:1,13:1}},
+  {rank:10,team:"Chicago Sky",className:"chicago-sky",average:8.86,variance:"6th - 13th",distribution:{6:2,7:1,8:6,9:4,10:7,13:1}},
+  {rank:11,team:"Toronto Tempo",className:"toronto-tempo",average:11.95,variance:"10th - 14th",distribution:{10:3,11:7,12:3,13:4,14:4}},
+  {rank:12,team:"Washington Mystics",className:"washington-mystics",average:12.0,variance:"9th - 15th",distribution:{9:2,10:2,11:4,12:3,13:7,14:2,15:1}},
+  {rank:13,team:"Seattle Storm",className:"seattle-storm",average:12.33,variance:"10th - 14th",distribution:{10:1,11:4,12:7,13:5,14:4}},
+  {rank:14,team:"Connecticut Sun",className:"connecticut-sun",average:12.86,variance:"11th - 14th",distribution:{11:3,12:6,13:3,14:9}},
+  {rank:15,team:"Portland Fire",className:"portland-fire",average:14.95,variance:"14th - 15th",distribution:{14:1,15:20}}
+];
+const bonusData={
+  champions:[{name:"Indiana Fever",votes:11},{name:"Atlanta Dream",votes:5},{name:"Las Vegas Aces",votes:4}],
+  championsOthers:"New York Liberty (1)",
+  mvp:[{name:"A'ja Wilson",votes:11},{name:"Caitlin Clark",votes:8},{name:"Aliyah Boston",votes:1}],
+  mvpOthers:"Allisha Gray (1)",
+  roy:[{name:"Olivia Miles",votes:11},{name:"Flau'jae Johnson",votes:5},{name:"Lauren Betts",votes:2}],
+  royOthers:"Azzi Fudd (2), Ravenć Johnson (1)",
+  dpoy:[{name:"A'ja Wilson",votes:7},{name:"Gabby Williams",votes:7},{name:"Aliyah Boston",votes:4}],
+  dpoyOthers:"Alanna Smith (1), Napheesa Collier (1), Alyssa Thomas (1)",
+  coy:[{name:"Karl Smesko",votes:14},{name:"Jose Fernandez",votes:3},{name:"Stephanie White",votes:2}],
+  coyOthers:"Becky Hammon (1), Sandy Brondello (1)",
+  mip:[{name:"Dominique Malonga",votes:3},{name:"Maddy Siegrist",votes:3},{name:"Rickea Jackson",votes:2}],
+  mipOthers:"Ariel Atkins (2), Nyara Sabally (1), Monique Billings (1), Julie Allemond (1), Angel Reese (1), Dorka Juhasz (1), Azure Stevens (1), Nalyssa Smith (1), Aneesah Morrow (1), Luisa Geiselsöder (1), Rae Burrell (1)"
+};
+function getOrdinal(n){const s=["th","st","nd","rd"];const v=n%100;return s[(v-20)%10]||s[v]||s[0];}
+function getDistributionText(d){let t=[];for(let r=1;r<=15;r++){const c=d[r]||0;if(c>0)t.push(`${r}${getOrdinal(r)}: ${c}`);}return t.join(' · ');}
+function getDistributionHTML(d){let h='<div class="distribution-bar">';for(let r=1;r<=15;r++){const c=d[r]||0;if(c>0){const w=(c/21)*100;const hue=25+(r-1)*15;const l=55-(r-1)*2;h+=`<div class="bar-segment" style="width:${w}%;background:hsl(${hue},75%,${l}%)" title="${c} votes for ${r}${getOrdinal(r)} place">${c}</div>`;}}h+='</div>';return h;}
+function populateStandings(){const b=document.getElementById('standingsBody');b.innerHTML='';teamsData.forEach(t=>{const r=document.createElement('tr');r.className=t.className;r.innerHTML=`<td class="rank-cell">${t.rank}</td><td class="team-cell"><span class="team-indicator"></span>${t.team}</td><td>${t.average.toFixed(2)}</td><td style="font-size:13px;color:rgba(255,255,255,0.6)">${t.variance}</td><td style="font-size:12px;color:rgba(255,255,255,0.5)">${getDistributionText(t.distribution)}</td>`;b.appendChild(r);});}
+function populateTeamCards(){const g=document.getElementById('teamGrid');g.innerHTML='';teamsData.forEach(t=>{const c=document.createElement('div');c.className=`team-card ${t.className}`;c.innerHTML=`<div class="team-card-header"><div class="team-card-rank">#${t.rank}</div><div class="team-card-name">${t.team}</div></div><div class="team-card-stats"><div class="team-stat-box"><div class="team-stat-label">Avg Position</div><div class="team-stat-value">${t.average.toFixed(2)}</div></div><div class="team-stat-box"><div class="team-stat-label">Range</div><div class="team-stat-value" style="font-size:1.2rem">${t.variance}</div></div></div><div class="team-distribution">${getDistributionText(t.distribution)}</div>${getDistributionHTML(t.distribution)}`;g.appendChild(c);});}
+function populateBonus(id,data,others){const c=document.getElementById(id);c.innerHTML='';data.forEach((p,i)=>{const d=document.createElement('div');d.className='bonus-pick';d.innerHTML=`<div class="bonus-pick-rank">#${i+1}</div><div class="bonus-pick-name">${p.name}</div><div class="bonus-pick-votes">${p.votes}</div>`;c.appendChild(d);});if(others){const o=document.createElement('div');o.className='bonus-others';o.innerHTML=`<strong>Also receiving votes:</strong> ${others}`;c.appendChild(o);}}
+function sortTable(sortBy){document.querySelectorAll('.control-btn').forEach(b=>b.classList.remove('active'));if(sortBy==='rank'){document.getElementById('sortRank').classList.add('active');teamsData.sort((a,b)=>a.rank-b.rank);}else if(sortBy==='team'){document.getElementById('sortTeam').classList.add('active');teamsData.sort((a,b)=>a.team.localeCompare(b.team));}populateStandings();populateTeamCards();}
+document.addEventListener('DOMContentLoaded',function(){populateStandings();populateTeamCards();populateBonus('champions',bonusData.champions,bonusData.championsOthers);populateBonus('mvp',bonusData.mvp,bonusData.mvpOthers);populateBonus('roy',bonusData.roy,bonusData.royOthers);populateBonus('dpoy',bonusData.dpoy,bonusData.dpoyOthers);populateBonus('coy',bonusData.coy,bonusData.coyOthers);populateBonus('mip',bonusData.mip,bonusData.mipOthers);});
+</script>
+</body>
+</html>
